@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="account_invoice_report" inherit_id="account.report_invoice_document">
+        <xpath expr="//t" position="replace">
+            <t t-call="web.html_container">
+                <t t-call="web.basic_layout">
+                    <div class="row">
+                        <!-- Header -->
+                        <div class="col-12 text-center">
+                            <img src="/hotel_management_system/static/src/image/cmc_invoice_header.png" alt="Report Title" style="max-width: 100%; height: auto;"/>
+                        </div>
+                    </div>
+                    <!-- <div class="row">
+                            <div class="col-12 text-center" style="font-family: Arial;">
+                                <h1 style="font-size: 42px; font-weight: bold;">INVOICE</h1>
+                            </div>
+                        </div> -->
+                    <div class="row">
+                        <!-- Left Column -->
+                        <div class="col-3 text-start" style="font-family: Arial; font-size: 10px; text-transform: none;">
+                            <!-- <span t-field="o.partner_id.sequence_number"></span> -->
+                            <br/>
+                            <span t-field="o.partner_id.name"></span>
+                            <br/>
+                            <span t-field="o.invoice_date_due"></span>
+                            <br/>
+                        </div>
+                        <div class="col-3 "></div>
+                        <div class="col-3 "></div>
+                        <!-- Right Column -->
+                        <div class="col-3 text-start" style="font-family: Arial; font-size: 10px; text-transform: none;">
+                            <br/>
+                            <span t-field="o.partner_id.name"></span>
+                            <br/>
+                            <span t-field="o.invoice_date_due"></span>
+                            <br/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </xpath>
+    </template>
+</odoo>
