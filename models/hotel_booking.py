@@ -164,6 +164,18 @@ class RoomBooking(models.Model):
         #self.env.ref ()
         return self.env.ref('hotel_management_system.report_template_name').report_action(self)# docs
     
+    invoice_count = fields.Integer(
+        string="Invoice Count",
+        compute="_compute_invoice_count"
+    )
+
+    def _compute_invoice_count(self):
+        for booking in self:
+            count = self.env['account.move'].search_count([
+                ('invoice_origin', '=', booking.name)
+            ])
+            booking.invoice_count = count
+            
     def action_view_invoice(self):
         print("View Invoice Button Clicked****************")
         self.ensure_one()
@@ -174,10 +186,10 @@ class RoomBooking(models.Model):
                 ('invoice_origin', '=', self.name),
             ],
             "context": {"create": False},
-            "name": _("HOtel Invoice"),
+            "name": _("Hotel Invoice"),
             "view_mode": "list,form",
         }
-        
+    
   
 class RoomBookingLine(models.Model):
     

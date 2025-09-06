@@ -67,11 +67,8 @@
                                 <span class="o_stat_text">Print PDF</span>
                             </div>
                         </button>
-                        <button name="action_view_invoice" 
-                        type="object" 
-                        class="oe_stat_button" 
-                        icon="fa-pencil-square-o" 
-                        string="View Invoice">
+                        <button name="action_view_invoice" type="object" class="oe_stat_button" icon="fa-pencil-square-o" string="View Invoice">
+                            <field string="Invoices" name="invoice_count" widget="statinfo"/>
                         </button>
 
 
